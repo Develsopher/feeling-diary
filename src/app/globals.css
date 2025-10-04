@@ -3,25 +3,513 @@
 @tailwind utilities;
 
 :root {
+  /* Light Mode 색상 토큰 */
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111827;
+
+  /* Background Colors */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f9fafb;
+  --color-bg-tertiary: #f3f4f6;
+  --color-bg-inverse: #111827;
+
+  /* Foreground Colors */
+  --color-fg-primary: #111827;
+  --color-fg-secondary: #374151;
+  --color-fg-tertiary: #6b7280;
+  --color-fg-inverse: #ffffff;
+
+  /* Border Colors */
+  --color-border-primary: #e5e7eb;
+  --color-border-secondary: #d1d5db;
+  --color-border-focus: #0ea5e9;
+
+  /* Primary Colors */
+  --color-primary: #0ea5e9;
+  --color-primary-hover: #0284c7;
+  --color-primary-active: #0369a1;
+  --color-primary-disabled: #bae6fd;
+
+  /* Secondary Colors */
+  --color-secondary: #d946ef;
+  --color-secondary-hover: #c026d3;
+  --color-secondary-active: #a21caf;
+  --color-secondary-disabled: #f5d0fe;
+
+  /* Semantic Colors */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  /* Typography 토큰 - Font Families */
+  --font-family-korean-primary: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-family-korean-secondary: 'Noto Sans KR', sans-serif;
+  --font-family-english-primary: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-family-english-secondary: 'Roboto', sans-serif;
+  --font-family-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+
+  /* Typography 토큰 - Font Sizes */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+  --font-size-6xl: 3.75rem;
+  --font-size-7xl: 4.5rem;
+
+  /* Typography 토큰 - Font Weights */
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  /* Typography 토큰 - Line Heights */
+  --line-height-none: 1;
+  --line-height-tight: 1.25;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+  --line-height-loose: 2;
+
+  /* Typography 토큰 - Letter Spacing */
+  --letter-spacing-tighter: -0.05em;
+  --letter-spacing-tight: -0.025em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+  --letter-spacing-wider: 0.05em;
+  --letter-spacing-widest: 0.1em;
+
+  /* Typography 토큰 - Mobile Display */
+  --typo-display-large-size: var(--font-size-5xl);
+  --typo-display-large-height: var(--line-height-tight);
+  --typo-display-large-weight: var(--font-weight-bold);
+  --typo-display-large-spacing: var(--letter-spacing-tight);
+
+  --typo-display-medium-size: var(--font-size-4xl);
+  --typo-display-medium-height: var(--line-height-tight);
+  --typo-display-medium-weight: var(--font-weight-bold);
+  --typo-display-medium-spacing: var(--letter-spacing-tight);
+
+  --typo-display-small-size: var(--font-size-3xl);
+  --typo-display-small-height: var(--line-height-snug);
+  --typo-display-small-weight: var(--font-weight-bold);
+  --typo-display-small-spacing: var(--letter-spacing-normal);
+
+  /* Typography 토큰 - Mobile Headings */
+  --typo-h1-size: var(--font-size-2xl);
+  --typo-h1-height: var(--line-height-snug);
+  --typo-h1-weight: var(--font-weight-bold);
+  --typo-h1-spacing: var(--letter-spacing-normal);
+
+  --typo-h2-size: var(--font-size-xl);
+  --typo-h2-height: var(--line-height-snug);
+  --typo-h2-weight: var(--font-weight-bold);
+  --typo-h2-spacing: var(--letter-spacing-normal);
+
+  --typo-h3-size: var(--font-size-lg);
+  --typo-h3-height: var(--line-height-normal);
+  --typo-h3-weight: var(--font-weight-semibold);
+  --typo-h3-spacing: var(--letter-spacing-normal);
+
+  --typo-h4-size: var(--font-size-base);
+  --typo-h4-height: var(--line-height-normal);
+  --typo-h4-weight: var(--font-weight-semibold);
+  --typo-h4-spacing: var(--letter-spacing-normal);
+
+  --typo-h5-size: var(--font-size-sm);
+  --typo-h5-height: var(--line-height-normal);
+  --typo-h5-weight: var(--font-weight-semibold);
+  --typo-h5-spacing: var(--letter-spacing-normal);
+
+  --typo-h6-size: var(--font-size-xs);
+  --typo-h6-height: var(--line-height-normal);
+  --typo-h6-weight: var(--font-weight-semibold);
+  --typo-h6-spacing: var(--letter-spacing-wide);
+
+  /* Typography 토큰 - Mobile Body */
+  --typo-body-large-size: var(--font-size-lg);
+  --typo-body-large-height: var(--line-height-relaxed);
+  --typo-body-large-weight: var(--font-weight-regular);
+  --typo-body-large-spacing: var(--letter-spacing-normal);
+
+  --typo-body-medium-size: var(--font-size-base);
+  --typo-body-medium-height: var(--line-height-normal);
+  --typo-body-medium-weight: var(--font-weight-regular);
+  --typo-body-medium-spacing: var(--letter-spacing-normal);
+
+  --typo-body-small-size: var(--font-size-sm);
+  --typo-body-small-height: var(--line-height-normal);
+  --typo-body-small-weight: var(--font-weight-regular);
+  --typo-body-small-spacing: var(--letter-spacing-normal);
+
+  --typo-body-xsmall-size: var(--font-size-xs);
+  --typo-body-xsmall-height: var(--line-height-normal);
+  --typo-body-xsmall-weight: var(--font-weight-regular);
+  --typo-body-xsmall-spacing: var(--letter-spacing-normal);
+
+  /* Typography 토큰 - Mobile Label */
+  --typo-label-large-size: var(--font-size-base);
+  --typo-label-large-height: var(--line-height-normal);
+  --typo-label-large-weight: var(--font-weight-medium);
+  --typo-label-large-spacing: var(--letter-spacing-normal);
+
+  --typo-label-medium-size: var(--font-size-sm);
+  --typo-label-medium-height: var(--line-height-normal);
+  --typo-label-medium-weight: var(--font-weight-medium);
+  --typo-label-medium-spacing: var(--letter-spacing-normal);
+
+  --typo-label-small-size: var(--font-size-xs);
+  --typo-label-small-height: var(--line-height-normal);
+  --typo-label-small-weight: var(--font-weight-medium);
+  --typo-label-small-spacing: var(--letter-spacing-wide);
+
+  /* Typography 토큰 - Mobile Caption */
+  --typo-caption-size: var(--font-size-xs);
+  --typo-caption-height: var(--line-height-normal);
+  --typo-caption-weight: var(--font-weight-regular);
+  --typo-caption-spacing: var(--letter-spacing-normal);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Dark Mode 색상 토큰 */
+    --background: #111827;
+    --foreground: #f9fafb;
+
+    /* Background Colors */
+    --color-bg-primary: #111827;
+    --color-bg-secondary: #1f2937;
+    --color-bg-tertiary: #374151;
+    --color-bg-inverse: #ffffff;
+
+    /* Foreground Colors */
+    --color-fg-primary: #f9fafb;
+    --color-fg-secondary: #d1d5db;
+    --color-fg-tertiary: #6b7280;
+    --color-fg-inverse: #111827;
+
+    /* Border Colors */
+    --color-border-primary: #374151;
+    --color-border-secondary: #4b5563;
+    --color-border-focus: #38bdf8;
+
+    /* Primary Colors */
+    --color-primary: #38bdf8;
+    --color-primary-hover: #7dd3fc;
+    --color-primary-active: #bae6fd;
+    --color-primary-disabled: #0369a1;
+
+    /* Secondary Colors */
+    --color-secondary: #e879f9;
+    --color-secondary-hover: #f0abfc;
+    --color-secondary-active: #f5d0fe;
+    --color-secondary-disabled: #a21caf;
+
+    /* Semantic Colors */
+    --color-success: #34d399;
+    --color-warning: #fbbf24;
+    --color-error: #f87171;
+    --color-info: #60a5fa;
+  }
+}
+
+/* Desktop 미디어 쿼리 - Typography 토큰 재정의 */
+@media (min-width: 768px) {
+  :root {
+    /* Typography 토큰 - Desktop Display */
+    --typo-display-large-size: var(--font-size-7xl);
+    --typo-display-medium-size: var(--font-size-6xl);
+    --typo-display-small-size: var(--font-size-5xl);
+
+    /* Typography 토큰 - Desktop Headings */
+    --typo-h1-size: var(--font-size-4xl);
+    --typo-h2-size: var(--font-size-3xl);
+    --typo-h3-size: var(--font-size-2xl);
+    --typo-h4-size: var(--font-size-xl);
+    --typo-h5-size: var(--font-size-lg);
+    --typo-h6-size: var(--font-size-base);
+
+    /* Typography 토큰 - Desktop Body */
+    --typo-body-large-size: var(--font-size-xl);
+    --typo-body-medium-size: var(--font-size-lg);
+    --typo-body-small-size: var(--font-size-base);
+    --typo-body-xsmall-size: var(--font-size-sm);
+
+    /* Typography 토큰 - Desktop Label */
+    --typo-label-large-size: var(--font-size-lg);
+    --typo-label-medium-size: var(--font-size-base);
+    --typo-label-small-size: var(--font-size-sm);
+
+    /* Typography 토큰 - Desktop Caption */
+    --typo-caption-size: var(--font-size-sm);
   }
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-fg-primary);
+  background: var(--color-bg-primary);
+  font-family: var(--font-family-korean-primary);
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* 색상 토큰 유틸리티 클래스들 */
+
+  /* Background 유틸리티 */
+  .bg-primary {
+    background-color: var(--color-bg-primary);
+  }
+  .bg-secondary {
+    background-color: var(--color-bg-secondary);
+  }
+  .bg-tertiary {
+    background-color: var(--color-bg-tertiary);
+  }
+  .bg-inverse {
+    background-color: var(--color-bg-inverse);
+  }
+
+  /* Foreground (Text) 유틸리티 */
+  .text-primary {
+    color: var(--color-fg-primary);
+  }
+  .text-secondary {
+    color: var(--color-fg-secondary);
+  }
+  .text-tertiary {
+    color: var(--color-fg-tertiary);
+  }
+  .text-inverse {
+    color: var(--color-fg-inverse);
+  }
+
+  /* Border 유틸리티 */
+  .border-primary {
+    border-color: var(--color-border-primary);
+  }
+  .border-secondary {
+    border-color: var(--color-border-secondary);
+  }
+  .border-focus {
+    border-color: var(--color-border-focus);
+  }
+
+  /* Semantic Colors 유틸리티 */
+  .bg-primary-color {
+    background-color: var(--color-primary);
+  }
+  .bg-secondary-color {
+    background-color: var(--color-secondary);
+  }
+  .bg-success {
+    background-color: var(--color-success);
+  }
+  .bg-warning {
+    background-color: var(--color-warning);
+  }
+  .bg-error {
+    background-color: var(--color-error);
+  }
+  .bg-info {
+    background-color: var(--color-info);
+  }
+
+  .text-primary-color {
+    color: var(--color-primary);
+  }
+  .text-secondary-color {
+    color: var(--color-secondary);
+  }
+  .text-success {
+    color: var(--color-success);
+  }
+  .text-warning {
+    color: var(--color-warning);
+  }
+  .text-error {
+    color: var(--color-error);
+  }
+  .text-info {
+    color: var(--color-info);
+  }
+
+  /* Hover 상태 유틸리티 */
+  .hover\:bg-primary-hover:hover {
+    background-color: var(--color-primary-hover);
+  }
+  .hover\:bg-secondary-hover:hover {
+    background-color: var(--color-secondary-hover);
+  }
+  .hover\:text-primary-hover:hover {
+    color: var(--color-primary-hover);
+  }
+  .hover\:text-secondary-hover:hover {
+    color: var(--color-secondary-hover);
+  }
+
+  /* Active 상태 유틸리티 */
+  .active\:bg-primary-active:active {
+    background-color: var(--color-primary-active);
+  }
+  .active\:bg-secondary-active:active {
+    background-color: var(--color-secondary-active);
+  }
+
+  /* Disabled 상태 유틸리티 */
+  .disabled\:bg-primary-disabled:disabled {
+    background-color: var(--color-primary-disabled);
+  }
+  .disabled\:bg-secondary-disabled:disabled {
+    background-color: var(--color-secondary-disabled);
+  }
+  .disabled\:text-primary-disabled:disabled {
+    color: var(--color-primary-disabled);
+  }
+  .disabled\:text-secondary-disabled:disabled {
+    color: var(--color-secondary-disabled);
+  }
+
+  /* Typography 유틸리티 클래스들 */
+
+  /* Font Family 유틸리티 */
+  .font-korean-primary {
+    font-family: var(--font-family-korean-primary);
+  }
+  .font-korean-secondary {
+    font-family: var(--font-family-korean-secondary);
+  }
+  .font-english-primary {
+    font-family: var(--font-family-english-primary);
+  }
+  .font-english-secondary {
+    font-family: var(--font-family-english-secondary);
+  }
+  .font-mono {
+    font-family: var(--font-family-mono);
+  }
+
+  /* Display 유틸리티 */
+  .typo-display-large {
+    font-size: var(--typo-display-large-size);
+    line-height: var(--typo-display-large-height);
+    font-weight: var(--typo-display-large-weight);
+    letter-spacing: var(--typo-display-large-spacing);
+  }
+  .typo-display-medium {
+    font-size: var(--typo-display-medium-size);
+    line-height: var(--typo-display-medium-height);
+    font-weight: var(--typo-display-medium-weight);
+    letter-spacing: var(--typo-display-medium-spacing);
+  }
+  .typo-display-small {
+    font-size: var(--typo-display-small-size);
+    line-height: var(--typo-display-small-height);
+    font-weight: var(--typo-display-small-weight);
+    letter-spacing: var(--typo-display-small-spacing);
+  }
+
+  /* Heading 유틸리티 */
+  .typo-h1 {
+    font-size: var(--typo-h1-size);
+    line-height: var(--typo-h1-height);
+    font-weight: var(--typo-h1-weight);
+    letter-spacing: var(--typo-h1-spacing);
+  }
+  .typo-h2 {
+    font-size: var(--typo-h2-size);
+    line-height: var(--typo-h2-height);
+    font-weight: var(--typo-h2-weight);
+    letter-spacing: var(--typo-h2-spacing);
+  }
+  .typo-h3 {
+    font-size: var(--typo-h3-size);
+    line-height: var(--typo-h3-height);
+    font-weight: var(--typo-h3-weight);
+    letter-spacing: var(--typo-h3-spacing);
+  }
+  .typo-h4 {
+    font-size: var(--typo-h4-size);
+    line-height: var(--typo-h4-height);
+    font-weight: var(--typo-h4-weight);
+    letter-spacing: var(--typo-h4-spacing);
+  }
+  .typo-h5 {
+    font-size: var(--typo-h5-size);
+    line-height: var(--typo-h5-height);
+    font-weight: var(--typo-h5-weight);
+    letter-spacing: var(--typo-h5-spacing);
+  }
+  .typo-h6 {
+    font-size: var(--typo-h6-size);
+    line-height: var(--typo-h6-height);
+    font-weight: var(--typo-h6-weight);
+    letter-spacing: var(--typo-h6-spacing);
+  }
+
+  /* Body 유틸리티 */
+  .typo-body-large {
+    font-size: var(--typo-body-large-size);
+    line-height: var(--typo-body-large-height);
+    font-weight: var(--typo-body-large-weight);
+    letter-spacing: var(--typo-body-large-spacing);
+  }
+  .typo-body-medium {
+    font-size: var(--typo-body-medium-size);
+    line-height: var(--typo-body-medium-height);
+    font-weight: var(--typo-body-medium-weight);
+    letter-spacing: var(--typo-body-medium-spacing);
+  }
+  .typo-body-small {
+    font-size: var(--typo-body-small-size);
+    line-height: var(--typo-body-small-height);
+    font-weight: var(--typo-body-small-weight);
+    letter-spacing: var(--typo-body-small-spacing);
+  }
+  .typo-body-xsmall {
+    font-size: var(--typo-body-xsmall-size);
+    line-height: var(--typo-body-xsmall-height);
+    font-weight: var(--typo-body-xsmall-weight);
+    letter-spacing: var(--typo-body-xsmall-spacing);
+  }
+
+  /* Label 유틸리티 */
+  .typo-label-large {
+    font-size: var(--typo-label-large-size);
+    line-height: var(--typo-label-large-height);
+    font-weight: var(--typo-label-large-weight);
+    letter-spacing: var(--typo-label-large-spacing);
+  }
+  .typo-label-medium {
+    font-size: var(--typo-label-medium-size);
+    line-height: var(--typo-label-medium-height);
+    font-weight: var(--typo-label-medium-weight);
+    letter-spacing: var(--typo-label-medium-spacing);
+  }
+  .typo-label-small {
+    font-size: var(--typo-label-small-size);
+    line-height: var(--typo-label-small-height);
+    font-weight: var(--typo-label-small-weight);
+    letter-spacing: var(--typo-label-small-spacing);
+  }
+
+  /* Caption 유틸리티 */
+  .typo-caption {
+    font-size: var(--typo-caption-size);
+    line-height: var(--typo-caption-height);
+    font-weight: var(--typo-caption-weight);
+    letter-spacing: var(--typo-caption-spacing);
   }
 }
